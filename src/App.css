@@ -1,0 +1,402 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 50%, #f0f4f8 100%);
+  background-attachment: fixed;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Common page container for all inner pages */
+.page-container {
+  width: 100%;
+  min-height: 100%;
+  padding: 32px 32px 64px;
+  background: transparent;
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-content {
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #e4e7f0;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+  padding: 24px;
+}
+
+.page-header {
+  margin-bottom: 32px;
+  padding: 24px 28px;
+  border-bottom: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(220, 38, 38, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  position: relative;
+  overflow: hidden;
+}
+
+.page-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #dc2626 0%, #000000 100%);
+  pointer-events: none;
+}
+
+.page-header::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.page-title {
+  font-size: 32px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #dc2626 0%, #000000 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+  letter-spacing: -0.5px;
+  position: relative;
+  z-index: 1;
+}
+
+.page-subtitle {
+  font-size: 15px;
+  color: #64748b;
+  margin-top: 8px;
+  font-weight: 500;
+  position: relative;
+  z-index: 1;
+}
+
+/* Common card styles for inner pages */
+.inner-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+  backdrop-filter: blur(20px);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 
+    0 20px 60px rgba(220, 38, 38, 0.1),
+    0 8px 24px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  margin-bottom: 24px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.inner-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #dc2626 0%, #000000 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.inner-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 
+    0 24px 72px rgba(102, 126, 234, 0.15),
+    0 12px 32px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.inner-card:hover::before {
+  opacity: 1;
+}
+
+.inner-card .ant-card-head {
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  padding: 20px 24px;
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.03) 0%, rgba(0, 0, 0, 0.03) 100%);
+  position: relative;
+}
+
+.inner-card .ant-card-head-title {
+  font-weight: 700;
+  font-size: 18px;
+  color: #1e293b;
+  letter-spacing: -0.3px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.inner-card .ant-card-head-title::before {
+  content: '';
+  width: 4px;
+  height: 20px;
+  background: linear-gradient(180deg, #dc2626 0%, #000000 100%);
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.inner-card .ant-card-body {
+  padding: 16px 20px 24px;
+}
+
+/* Table action buttons - clean look */
+.table-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+
+.table-actions .ant-btn-link {
+  padding: 4px 8px;
+  height: auto;
+  font-size: 13px;
+}
+
+.table-actions .action-btn-edit {
+  color: #dc2626;
+}
+
+.table-actions .action-btn-edit:hover {
+  color: #b91c1c;
+}
+
+.table-actions .action-btn-delete:hover {
+  color: #dc2626;
+}
+
+/* Ensure table pagination is visible and not overlapped */
+.inner-card .ant-pagination {
+  margin-top: 20px !important;
+  margin-bottom: 8px !important;
+  padding-bottom: 8px !important;
+  position: relative;
+  z-index: 1;
+}
+
+
+.inner-card .ant-pagination-item-link,
+.inner-card .ant-pagination-item,
+.inner-card .ant-pagination-options {
+  cursor: pointer !important;
+  pointer-events: auto !important;
+}
+
+/* Ensure pagination page size selector dropdown is clickable and visible */
+.inner-card .ant-pagination .ant-select-selector {
+  cursor: pointer !important;
+}
+
+.ant-select-dropdown {
+  z-index: 9999 !important;
+}
+
+/* Fix pagination in tables with fixed columns */
+.ant-table-pagination.ant-pagination {
+  flex-shrink: 0;
+}
+
+/* Common table styles for inner pages */
+.inner-table {
+  font-size: 13px;
+}
+
+.inner-table .ant-table-thead > tr > th {
+  background: linear-gradient(180deg, rgba(220, 38, 38, 0.06) 0%, rgba(0, 0, 0, 0.04) 100%);
+  font-weight: 700;
+  color: #334155;
+  border-bottom: 2px solid rgba(220, 38, 38, 0.2);
+  padding: 16px 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: relative;
+}
+
+.inner-table .ant-table-tbody > tr > td {
+  border-bottom: 1px solid rgba(241, 245, 249, 0.8);
+  padding: 14px 12px;
+  transition: all 0.2s ease;
+}
+
+.inner-table .ant-table-tbody > tr {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.inner-table .ant-table-tbody > tr:hover {
+  transform: scale(1.01);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.08);
+}
+
+.inner-table .ant-table-tbody > tr:hover > td {
+  background: linear-gradient(90deg, rgba(220, 38, 38, 0.04) 0%, rgba(0, 0, 0, 0.02) 100%);
+  border-color: rgba(220, 38, 38, 0.1);
+}
+
+/* Button theme matching sidebar */
+.ant-btn-primary {
+  background: linear-gradient(135deg, #dc2626 0%, #000000 100%) !important;
+  border: none !important;
+  box-shadow: 
+    0 8px 20px rgba(220, 38, 38, 0.35),
+    0 4px 8px rgba(220, 38, 38, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.3px !important;
+  border-radius: 10px !important;
+  padding: 8px 20px !important;
+  height: auto !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.ant-btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.ant-btn-primary:hover::before {
+  left: 100%;
+}
+
+.ant-btn-primary:hover {
+  background: linear-gradient(135deg, #b91c1c 0%, #1f1f1f 100%) !important;
+  box-shadow: 
+    0 12px 28px rgba(220, 38, 38, 0.45),
+    0 6px 12px rgba(220, 38, 38, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+  transform: translateY(-2px) scale(1.02) !important;
+}
+
+.ant-btn-primary:active {
+  transform: translateY(0) scale(0.98) !important;
+  box-shadow: 
+    0 4px 12px rgba(220, 38, 38, 0.3),
+    inset 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+}
+
+.ant-btn-primary:focus {
+  background: linear-gradient(135deg, #dc2626 0%, #000000 100%) !important;
+}
+
+/* Update page header button styling */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.page-header > div:first-child {
+  flex: 1;
+}
+
+/* Link colors matching theme */
+.ant-menu-item-selected,
+.ant-menu-item:hover,
+a {
+  color: #dc2626;
+}
+
+/* Tag colors for active status */
+.ant-tag {
+  border-radius: 6px;
+  padding: 2px 10px;
+  font-weight: 500;
+}
+
+/* Form inputs focus color */
+.ant-input:focus,
+.ant-input-focused,
+.ant-select-focused .ant-select-selector,
+.ant-picker:focus,
+.ant-picker-focused {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2) !important;
+}
+
+/* Checkbox and Radio */
+.ant-checkbox-checked .ant-checkbox-inner,
+.ant-radio-checked .ant-radio-inner {
+  background-color: #dc2626 !important;
+  border-color: #dc2626 !important;
+}
+
+/* Switch */
+.ant-switch-checked {
+  background-color: #dc2626 !important;
+}
+
+/* Table row selection */
+.ant-table-tbody > tr.ant-table-row-selected > td {
+  background-color: rgba(220, 38, 38, 0.08) !important;
+}
+
+/* Modal header */
+.ant-modal-header {
+  border-bottom: 1px solid #e2e8f0;
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.05) 0%, rgba(0, 0, 0, 0.05) 100%);
+}
+
+.ant-modal-title {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* Pagination active */
+.ant-pagination-item-active {
+  border-color: #dc2626 !important;
+}
+
+.ant-pagination-item-active a {
+  color: #dc2626 !important;
+}
+
+/* Progress bar */
+.ant-progress-bg {
+  background-color: #dc2626 !important;
+}
+

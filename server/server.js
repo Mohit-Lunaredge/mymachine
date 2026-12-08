@@ -1,0 +1,138 @@
+import express from 'express';
+import cors from 'cors';
+import dotenv from 'dotenv';
+import { startCurrencyScheduler } from './services/currencyScheduler.js';
+import currencyRoutes from './routes/currency.js';
+import customerRoutes from './routes/customer.js';
+import companyRoutes from './routes/company.js';
+import vendorRoutes from './routes/vendor.js';
+import countryRoutes from './routes/country.js';
+import stateRoutes from './routes/state.js';
+import cityRoutes from './routes/city.js';
+import locationRoutes from './routes/location.js';
+import branchRoutes from './routes/branch.js';
+import departmentRoutes from './routes/department.js';
+import designationRoutes from './routes/designation.js';
+import financialYearRoutes from './routes/financialYear.js';
+import accountHeaderRoutes from './routes/accountHeader.js';
+import generalRoutes from './routes/general.js';
+import unitRoutes from './routes/unit.js';
+import termsRoutes from './routes/terms.js';
+import taxRoutes from './routes/tax.js';
+import hsnCodeRoutes from './routes/hsnCode.js';
+import categoryRoutes from './routes/category.js';
+import productRoutes from './routes/product.js';
+import priceListRoutes from './routes/priceList.js';
+import assetParameterRoutes from './routes/assetParameter.js';
+import assetParameterDetailsRoutes from './routes/assetParameterDetails.js';
+import incomeTaxActRoutes from './routes/incomeTaxAct.js';
+import companyActRoutes from './routes/companyAct.js';
+import assetMasterRoutes from './routes/assetMaster.js';
+import assetRoutes from './routes/asset.js';
+import assetAssignRoutes from './routes/assetAssign.js';
+import assetTransferRoutes from './routes/assetTransfer.js';
+import assetReturnRoutes from './routes/assetReturn.js';
+import assetServiceRoutes from './routes/assetService.js';
+import employeeRoutes from './routes/employee.js';
+import payrollRoutes from './routes/payroll.js';
+import attendanceRoutes from './routes/attendance.js';
+import leaveRecordRoutes from './routes/leaveRecord.js';
+import hireAssetRoutes from './routes/hireAsset.js';
+import hireAssetAssignRoutes from './routes/hireAssetAssign.js';
+import hireAssetTransferRoutes from './routes/hireAssetTransfer.js';
+import hireAssetReturnRoutes from './routes/hireAssetReturn.js';
+import assetInRoutes from './routes/assetIn.js';
+import assetOutRoutes from './routes/assetOut.js';
+import dailyEquipmentLogRoutes from './routes/dailyEquipmentLog.js';
+import fuelConsumptionRoutes from './routes/fuelConsumption.js';
+import dashboardRoutes from './routes/dashboard.js';
+import reportsRoutes from './routes/reports.js';
+import authRoutes from './routes/auth.js';
+import vesselRoutes from './routes/vessels.js';
+import vesselTypeRoutes from './routes/vesselTypes.js';
+import componentRoutes from './routes/components.js';
+import jobsRoutes from './routes/jobs.js';
+import scheduleRoutes from './routes/schedules.js';
+import workorderRoutes from './routes/workorders.js';
+import usersRoutes from './routes/users.js';
+import maintenanceHistoryRoutes from './routes/maintenanceHistory.js';
+import sparesRoutes from './routes/spares.js';
+
+dotenv.config();
+
+const app = express();
+const PORT = process.env.PORT || 5000;
+
+app.use(cors());
+app.use(express.json());
+
+// API Routes
+app.use('/api/auth', authRoutes);
+app.use('/api/vessels', vesselRoutes);
+app.use('/api/vessel-types', vesselTypeRoutes);
+app.use('/api/components', componentRoutes);
+app.use('/api/jobs', jobsRoutes);
+app.use('/api/schedules', scheduleRoutes);
+app.use('/api/workorders', workorderRoutes);
+app.use('/api/users', usersRoutes);
+app.use('/api/maintenance-history', maintenanceHistoryRoutes);
+app.use('/api/spares', sparesRoutes);
+app.use('/api/currency', currencyRoutes);
+app.use('/api/customers', customerRoutes);
+app.use('/api/companies', companyRoutes);
+app.use('/api/vendors', vendorRoutes);
+app.use('/api/countries', countryRoutes);
+app.use('/api/states', stateRoutes);
+app.use('/api/cities', cityRoutes);
+app.use('/api/locations', locationRoutes);
+app.use('/api/branches', branchRoutes);
+app.use('/api/departments', departmentRoutes);
+app.use('/api/designations', designationRoutes);
+app.use('/api/financial-years', financialYearRoutes);
+app.use('/api/account-headers', accountHeaderRoutes);
+app.use('/api/generals', generalRoutes);
+app.use('/api/units', unitRoutes);
+app.use('/api/terms', termsRoutes);
+app.use('/api/taxes', taxRoutes);
+app.use('/api/hsn-codes', hsnCodeRoutes);
+app.use('/api/categories', categoryRoutes);
+app.use('/api/products', productRoutes);
+app.use('/api/price-lists', priceListRoutes);
+app.use('/api/asset-parameters', assetParameterRoutes);
+app.use('/api/asset-parameter-details', assetParameterDetailsRoutes);
+app.use('/api/income-tax-acts', incomeTaxActRoutes);
+app.use('/api/company-acts', companyActRoutes);
+app.use('/api/asset-masters', assetMasterRoutes);
+app.use('/api/assets', assetRoutes);
+app.use('/api/asset-assigns', assetAssignRoutes);
+app.use('/api/asset-transfers', assetTransferRoutes);
+app.use('/api/asset-returns', assetReturnRoutes);
+app.use('/api/asset-services', assetServiceRoutes);
+app.use('/api/employees', employeeRoutes);
+app.use('/api/payroll', payrollRoutes);
+app.use('/api/attendance', attendanceRoutes);
+app.use('/api/leave-records', leaveRecordRoutes);
+app.use('/api/hire-assets', hireAssetRoutes);
+app.use('/api/hire-asset-assigns', hireAssetAssignRoutes);
+app.use('/api/hire-asset-transfers', hireAssetTransferRoutes);
+app.use('/api/hire-asset-returns', hireAssetReturnRoutes);
+app.use('/api/asset-in', assetInRoutes);
+app.use('/api/asset-out', assetOutRoutes);
+app.use('/api/daily-equipment-logs', dailyEquipmentLogRoutes);
+app.use('/api/fuel-consumption', fuelConsumptionRoutes);
+app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/reports', reportsRoutes);
+
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok', message: 'MEKA Asset Management API is running' });
+});
+
+app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
+  console.log(`API available at http://localhost:${PORT}/api`);
+  try {
+    startCurrencyScheduler();
+  } catch (err) {
+    console.warn('Scheduler not started:', err.message);
+  }
+});

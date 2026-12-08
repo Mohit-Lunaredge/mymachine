@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" fill="none">
+  <defs>
+    <linearGradient id="ijO" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F9A51A"/>
+      <stop offset="1" stop-color="#F15A22"/>
+    </linearGradient>
+    <linearGradient id="ijN" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1C3C6E"/>
+      <stop offset="1" stop-color="#0D2446"/>
+    </linearGradient>
+  </defs>
+
+  <!-- junction mark: rising orange bars + navy J-road sweep -->
+  <g>
+    <rect x="18"  y="46" width="15" height="40" rx="7.5" fill="url(#ijO)"/>
+    <rect x="40"  y="30" width="15" height="56" rx="7.5" fill="url(#ijO)"/>
+    <circle cx="47.5" cy="18" r="8" fill="url(#ijO)"/>
+    <path d="M62 24 L62 70 Q62 92 40 92 Q22 92 20 74"
+          stroke="url(#ijN)" stroke-width="12" stroke-linecap="round" fill="none"/>
+    <path d="M14 104 Q40 86 70 100" stroke="url(#ijN)" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M16 112 Q42 96 72 108" stroke="url(#ijO)" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.9"/>
+  </g>
+
+  <!-- wordmark -->
+  <text x="96" y="68" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="52" letter-spacing="-1">
+    <tspan fill="url(#ijN)">Infra</tspan><tspan fill="url(#ijO)">Junction</tspan>
+  </text>
+  <text x="98" y="95" font-family="Arial, sans-serif" font-weight="700" font-size="14.5" letter-spacing="6" fill="#1C3C6E">BUILDING OPPORTUNITIES TOGETHER</text>
+</svg>

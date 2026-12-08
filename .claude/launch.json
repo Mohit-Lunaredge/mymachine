@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "frontend",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["frontend/start.js"],
+      "port": 3001
+    },
+    {
+      "name": "backend",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["--watch", "backend/src/index.js"],
+      "port": 5001
+    },
+    {
+      "name": "mymachineintro",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "mymachineintro", "run", "dev"],
+      "port": 5190
+    }
+  ]
+}

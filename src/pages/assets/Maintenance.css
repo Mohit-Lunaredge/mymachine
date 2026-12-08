@@ -1,0 +1,28 @@
+.maintenance-card .ant-tabs-content-holder {
+  padding-top: 16px;
+}
+
+.gantt-container {
+  width: 100%;
+  min-height: 400px;
+  background: #ffffff;
+  border-radius: 8px;
+}
+
+.maintenance-card .ant-tabs-tab {
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.maintenance-card .ant-tabs-tab-active {
+  font-weight: 600;
+}
+
+.maintenance-card .ant-tabs-tab:hover {
+  color: #dc2626;
+}
+
+.maintenance-card .ant-tabs-ink-bar {
+  background: linear-gradient(90deg, #dc2626 0%, #000000 100%);
+}
+
